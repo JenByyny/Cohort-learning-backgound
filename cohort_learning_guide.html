@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cohort Learning: Comprehensive Guide 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a18;
+    --ink-muted: #5a5a55;
+    --ink-faint: #9a9a92;
+    --surface: #ffffff;
+    --surface-2: #f7f6f2;
+    --surface-3: #f0ede6;
+    --border: rgba(30,28,20,0.1);
+    --border-strong: rgba(30,28,20,0.18);
+    --accent: #2563c0;
+    --accent-light: #e8f0fc;
+    --green: #2d6a2d;
+    --green-light: #eaf3ea;
+    --red: #8b2020;
+    --red-light: #fceaea;
+    --amber: #7a4a00;
+    --amber-light: #fdf3e0;
+    --purple: #4a2c8a;
+    --purple-light: #f0ebfb;
+    --teal: #0e5a5a;
+    --teal-light: #e5f5f5;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .masthead {
+    background: var(--ink);
+    color: #fff;
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2563c0 0%, #7c3aed 40%, #0e9488 100%);
+  }
+  .masthead-inner { max-width: 900px; margin: 0 auto; }
+  .masthead-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1rem;
+  }
+  .masthead h1 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+  .masthead h1 em {
+    font-style: italic;
+    color: #93c5fd;
+  }
+  .masthead-meta {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── Nav pills ── */
+  .nav-strip {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-strip-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-strip-inner::-webkit-scrollbar { display: none; }
+  .nav-link {
+    display: inline-block;
+    padding: 0.85rem 1rem;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-link:hover { color: var(--ink); border-bottom-color: var(--border-strong); }
+
+  /* ── Layout ── */
+  main { max-width: 900px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+
+  section { margin-bottom: 4rem; scroll-margin-top: 56px; }
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 0 4rem;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+  }
+  .card-sm {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+  @media (max-width: 680px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+  }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-blue { background: var(--accent-light); color: var(--accent); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-purple { background: var(--purple-light); color: var(--purple); }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+
+  /* ── Lists ── */
+  ul.dot { list-style: none; padding: 0; }
+  ul.dot li {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    padding: 3.5px 0 3.5px 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+  ul.dot li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: var(--ink-faint);
+    font-size: 18px;
+    top: -1px;
+  }
+  ul.dot.pro li::before { color: #4a9a4a; }
+  ul.dot.con li::before { color: #c05050; }
+
+  /* ── Tabs ── */
+  .tab-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--ink); border-color: var(--ink-faint); }
+  .tab-btn.active { background: var(--ink); color: #fff; border-color: transparent; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ── Platform rows ── */
+  .platform-row {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .platform-row:last-child { border-bottom: none; }
+  .plat-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    min-width: 110px;
+    flex-shrink: 0;
+  }
+  .plat-desc {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  /* ── Stat cards ── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 680px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-card {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .stat-card .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .stat-card .lbl {
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  /* ── Highlighted merger box ── */
+  .merger-highlight {
+    border: 1.5px solid #93c5fd;
+    border-radius: 10px;
+    padding: 1.5rem;
+    background: #f0f6ff;
+    margin-top: 1.5rem;
+  }
+  .merger-highlight h3 { color: var(--accent); margin-bottom: 1rem; }
+
+  /* ── Future grid ── */
+  .future-item {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+  .future-item strong {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .future-item p {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* ── Print ── */
+  @media print {
+    .nav-strip { display: none; }
+    section { break-inside: avoid; }
+    .masthead { background: #1a1a18 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-eyebrow">Enterprise Learning · 2026 Edition</div>
+    <h1>Cohort Learning:<br><em>The Complete Guide</em></h1>
+    <div class="masthead-meta">
+      <span>Pros &amp; Cons</span>
+      <span>Top Enterprise Platforms</span>
+      <span>Async Communication Tools</span>
+      <span>AI &amp; the Future</span>
+      <span>Udemy + Coursera Merger</span>
+    </div>
+  </div>
+</header>
+
+<!-- Nav -->
+<nav class="nav-strip">
+  <div class="nav-strip-inner">
+    <a class="nav-link" href="#pros-cons">Pros &amp; Cons</a>
+    <a class="nav-link" href="#enterprise">Enterprise Platforms</a>
+    <a class="nav-link" href="#async">Async Tools</a>
+    <a class="nav-link" href="#future">Future &amp; AI</a>
+    <a class="nav-link" href="#udemy-coursera">Udemy + Coursera</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ──────────────────────────────────────────── -->
+<!-- SECTION 1: Pros & Cons -->
+<!-- ──────────────────────────────────────────── -->
+<section id="pros-cons">
+  <div class="section-label">Section 01</div>
+  <h2>Pros &amp; cons of cohort learning</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="badge badge-green">Pros</div>
+      <ul class="dot pro">
+        <li>Higher completion rates vs. self-paced — shared deadlines create accountability</li>
+        <li>Peer learning and diverse perspectives enrich understanding</li>
+        <li>Social bonds form within the group, creating lasting professional networks</li>
+        <li>Structured curriculum ensures content is covered in a logical, scaffolded order</li>
+        <li>Live feedback loops from instructors and peers accelerate skill acquisition</li>
+        <li>Creates shared vocabulary and mental models across a team or org</li>
+        <li>Scheduled milestones reduce procrastination and the "shelf-ware" problem</li>
+        <li>Cohort identity boosts motivation — learners don't want to let teammates down</li>
+        <li>Easier to measure collective outcomes and ROI for enterprises</li>
+        <li>Discussion forums and breakout groups enable collaborative problem-solving</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="badge badge-red">Cons</div>
+      <ul class="dot con">
+        <li>Fixed schedules may clash with busy professional calendars, reducing attendance</li>
+        <li>Learners move at the same pace — faster learners disengage, slower ones fall behind</li>
+        <li>High coordination overhead to launch and manage cohorts at scale</li>
+        <li>Less flexibility for learners in different time zones globally</li>
+        <li>Program quality is heavily dependent on facilitator skill</li>
+        <li>Content can become stale if not refreshed between cohort runs</li>
+        <li>Social loafing — some members disengage while others carry the group</li>
+        <li>Higher cost per learner than self-paced, especially with live expert sessions</li>
+        <li>Cohort size must be carefully managed — too large loses intimacy, too small limits discussion</li>
+        <li>Attrition cascades: one dropout can discourage others and erode group energy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ──────────────────────────────────────────── -->
+<!-- SECTION 2: Enterprise Platforms -->
+<!-- ──────────────────────────────────────────── -->
+<section id="enterprise">
+  <div class="section-label">Section 02</div>
+  <h2>Most successful enterprise cohort offerings</h2>
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="switchTab('p','overview')">Overview</button>
+    <button class="tab-btn" onclick="switchTab('p','maven')">Maven</button>
+    <button class="tab-btn" onclick="switchTab('p','disco')">Disco</button>
+    <button class="tab-btn" onclick="switchTab('p','circle')">Circle</button>
+    <button class="tab-btn" onclick="switchTab('p','emeritus')">Emeritus / ExecEd</button>
+  </div>
+
+  <div id="p-overview" class="tab-content active">
+    <div class="three-col" style="margin-bottom:14px;">
+      <div class="card">
+        <div class="badge badge-purple">Cohort-first</div>
+        <h3>Maven</h3>
+        <ul class="dot">
+          <li>Purpose-built for premium cohort programs ($800–$2,500+)</li>
+          <li>Revenue-share model (10%) — no upfront cost</li>
+          <li>Founded by Udemy alumni; strong creator marketplace</li>
+          <li>Built-in landing pages, email automation, community spaces</li>
+          <li>Best for established experts with strong social followings</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge badge-blue">AI-powered</div>
+        <h3>Disco</h3>
+        <ul class="dot">
+          <li>AI-native LMS built specifically for cohort delivery</li>
+          <li>Deep Slack integration and automated learner journeys</li>
+          <li>Engagement tracking with AI-driven community insights</li>
+          <li>White-label branding for enterprise academies</li>
+          <li>Scales from bootcamps to large corporate learning academies</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge badge-teal">Community-led</div>
+        <h3>Circle</h3>
+        <ul class="dot">
+          <li>Native course builder with cohort delivery and drip content</li>
+          <li>Live events, Q&amp;As, and streaming built in-platform</li>
+          <li>Gamification: leaderboards, points, and progress tracking</li>
+          <li>Best for creators monetizing high-touch membership programs</li>
+          <li>Mobile apps with push notifications for async engagement</li>
+        </ul>
+      </div>
+    </div>
+    <div class="three-col" style="margin-bottom:14px;">
+      <div class="card">
+        <div class="badge badge-amber">Enterprise</div>
+        <h3>Udemy Leadership Academy</h3>
+        <ul class="dot">
+          <li>50+ cohort programs for leaders at all levels</li>
+          <li>Async micro-learning + live expert sessions + discussion forums</li>
+          <li>Breakout groups, peer accountability, moderator-led communities</li>
+          <li>AI/ML predicts behavioral change &amp; drives business impact</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge badge-blue">University-backed</div>
+        <h3>Coursera for Business</h3>
+        <ul class="dot">
+          <li>Credentials from Stanford, Yale, Google, IBM, Microsoft</li>
+          <li>AI-driven completion boosts up to 15% via Coursera Coach</li>
+          <li>Skills-based enterprise dashboards and reporting</li>
+          <li>Professional Certificates tied to credit pathways</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge badge-purple">Premium ExecEd</div>
+        <h3>Emeritus / ExecEd Partners</h3>
+        <ul class="dot">
+          <li>Partners with MIT, Columbia, Kellogg for exec cohorts</li>
+          <li>Highly structured, outcomes-focused programs</li>
+          <li>Live case studies and peer cohorts with senior leaders</li>
+          <li>High-cost but strong brand cache and credentialing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px;">What makes enterprise cohorts successful?</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        <div class="future-item"><strong>Clear outcomes</strong><p>Skills tied to measurable business KPIs, not just completion certificates</p></div>
+        <div class="future-item"><strong>Live + async blend</strong><p>Real-time sessions anchored by async self-paced modules sustain engagement</p></div>
+        <div class="future-item"><strong>Social accountability</strong><p>Peer groups, discussion prompts, and breakout cohorts create mutual obligation</p></div>
+        <div class="future-item"><strong>Expert facilitators</strong><p>Practitioners — not just academics — who connect theory to real business context</p></div>
+        <div class="future-item"><strong>Verified credentials</strong><p>Employer-recognized certificates and skills badges that move careers forward</p></div>
+        <div class="future-item"><strong>AI personalization</strong><p>Adaptive nudges, custom paths, and predictive analytics that reduce dropout</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-maven" class="tab-content">
+    <div class="card">
+      <div class="badge badge-purple">Maven — deep dive</div>
+      <div class="two-col" style="margin-top:10px;">
+        <div>
+          <div class="badge badge-green">Strengths</div>
+          <ul class="dot pro">
+            <li>Only platform built exclusively for cohort-based courses</li>
+            <li>10% revenue share removes upfront financial risk for new creators</li>
+            <li>Attracts high-profile instructors — Sam Parr, Nir Eyal, and others</li>
+            <li>Time-bound milestones and shared deadlines drive accountability</li>
+            <li>Marketplace drives organic discovery alongside marketing tools</li>
+            <li>Built-in payment processing, email automation, landing pages</li>
+          </ul>
+        </div>
+        <div>
+          <div class="badge badge-red">Weaknesses</div>
+          <ul class="dot con">
+            <li>Marketplace model — Maven owns your data and brand relationship</li>
+            <li>Not suited for rookie instructors without existing social following</li>
+            <li>No white-labeling — limiting for enterprise or branded academies</li>
+            <li>10% take rate adds up significantly at scale vs. flat-fee rivals</li>
+            <li>Limited mobile experience compared to Circle or Disco</li>
+            <li>Marketplace creates direct competition among instructors</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-disco" class="tab-content">
+    <div class="card">
+      <div class="badge badge-blue">Disco — deep dive</div>
+      <div class="two-col" style="margin-top:10px;">
+        <div>
+          <div class="badge badge-green">Strengths</div>
+          <ul class="dot pro">
+            <li>AI-native from the ground up — not AI bolted onto legacy LMS</li>
+            <li>Automated cohort workflows: onboarding, re-engagement, reminders</li>
+            <li>Native Slack integration for learning in the flow of work</li>
+            <li>White-label branding — ideal for enterprise academies</li>
+            <li>Strong community and social learning tools built-in</li>
+            <li>Analytics dashboard tracks engagement, completion, and skill gaps</li>
+          </ul>
+        </div>
+        <div>
+          <div class="badge badge-red">Weaknesses</div>
+          <ul class="dot con">
+            <li>Higher price point than general-purpose LMS competitors</li>
+            <li>Smaller marketplace — less organic learner discovery</li>
+            <li>Requires meaningful setup time for custom academies</li>
+            <li>Best value at larger scale — overkill for solo creators</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-circle" class="tab-content">
+    <div class="card">
+      <div class="badge badge-teal">Circle — deep dive</div>
+      <div class="two-col" style="margin-top:10px;">
+        <div>
+          <div class="badge badge-green">Strengths</div>
+          <ul class="dot pro">
+            <li>Native course builder with drip scheduling and cohort delivery</li>
+            <li>Live events, webinars, Q&amp;As, and streaming — all in one platform</li>
+            <li>Gamification features: leaderboards, points, and badges</li>
+            <li>iOS/Android apps with push notifications</li>
+            <li>AI-powered onboarding and 24/7 member support (Plus tier)</li>
+            <li>Strong monetization: subscriptions, one-time payments, Stripe</li>
+          </ul>
+        </div>
+        <div>
+          <div class="badge badge-red">Weaknesses</div>
+          <ul class="dot con">
+            <li>Less real-time chat feel than Slack or Discord</li>
+            <li>Mobile experience less polished than competitors</li>
+            <li>Smaller integration ecosystem vs. established platforms</li>
+            <li>Advanced features locked to higher pricing tiers</li>
+            <li>Less suited to large enterprise vs. creator/coaching businesses</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-emeritus" class="tab-content">
+    <div class="card">
+      <div class="badge badge-purple">Emeritus / Executive Education — deep dive</div>
+      <div class="two-col" style="margin-top:10px;">
+        <div>
+          <div class="badge badge-green">Strengths</div>
+          <ul class="dot pro">
+            <li>University partnerships (MIT, Kellogg, Columbia) lend strong credibility</li>
+            <li>Programs attract senior executives who value peer cohort quality</li>
+            <li>Rigorous, outcomes-focused curriculum backed by research</li>
+            <li>Live case studies, coaching, and cross-industry peer exchange</li>
+            <li>Credentials carry meaningful weight with employers and boards</li>
+          </ul>
+        </div>
+        <div>
+          <div class="badge badge-red">Weaknesses</div>
+          <ul class="dot con">
+            <li>Very high cost — typically $2,000–$10,000+ per learner</li>
+            <li>Low agility — curriculum updates are slow to reach market</li>
+            <li>Content can feel academic rather than immediately applicable</li>
+            <li>Limited scalability for org-wide upskilling initiatives</li>
+            <li>Tech infrastructure often dated compared to native digital platforms</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ──────────────────────────────────────────── -->
+<!-- SECTION 3: Async Communication -->
+<!-- ──────────────────────────────────────────── -->
+<section id="async">
+  <div class="section-label">Section 03</div>
+  <h2>Best async platforms for cohort communication</h2>
+
+  <div class="card">
+    <div class="platform-row">
+      <div>
+        <div class="plat-name">Slack</div>
+        <div class="badge badge-blue" style="margin-top:4px;">Most common</div>
+      </div>
+      <div class="plat-desc">The default for enterprise cohorts. Dedicated cohort channels, automated reminders, threaded discussions, AI-powered summarization. Integrates with nearly every LMS. Best for orgs already in the Slack ecosystem. Content gets buried over time; not built for structured learning content.</div>
+    </div>
+    <div class="platform-row">
+      <div>
+        <div class="plat-name">Circle</div>
+        <div class="badge badge-purple" style="margin-top:4px;">Community-first</div>
+      </div>
+      <div class="plat-desc">Purpose-built community platform with structured spaces mapped to each cohort phase. Topic-based threads prevent content burial. Native events, live rooms, member directory. Best for creators running premium cohorts who want a polished, branded async home between sessions.</div>
+    </div>
+    <div class="platform-row">
+      <div>
+        <div class="plat-name">Discord</div>
+        <div class="badge badge-amber" style="margin-top:4px;">Informal / free</div>
+      </div>
+      <div class="plat-desc">Free, widely adopted, strong real-time chat and voice. Best for informal or community-style cohorts, bootcamps, and developer programs. No native course delivery, learner progress tracking, or monetization. Child safety concerns limit use in professional or youth contexts.</div>
+    </div>
+    <div class="platform-row">
+      <div>
+        <div class="plat-name">Microsoft Teams</div>
+        <div class="badge badge-teal" style="margin-top:4px;">Enterprise / M365</div>
+      </div>
+      <div class="plat-desc">Ideal for enterprises already on Microsoft 365. Deep Office integration, strong compliance and data governance. Channels map well to cohort subgroups. However, feels more like a boardroom than a learning community; no native course delivery or monetization features.</div>
+    </div>
+    <div class="platform-row">
+      <div>
+        <div class="plat-name">Mighty Networks</div>
+        <div class="badge badge-blue" style="margin-top:4px;">All-in-one</div>
+      </div>
+      <div class="plat-desc">Combines community, courses, and membership in one platform. Good for cohorts that want a standalone, branded community with async discussions, live events, and content organized by topic. Strong mobile experience. Less suitable for deeply enterprise-integrated programs.</div>
+    </div>
+    <div class="platform-row">
+      <div>
+        <div class="plat-name">Loom / async video</div>
+        <div class="badge badge-amber" style="margin-top:4px;">Video-first</div>
+      </div>
+      <div class="plat-desc">Increasingly popular for richer async communication. Instructors record video updates, feedback, or "office hour" recaps. Learners submit video reflections. Pairs well with Slack or Circle as a complement. Conveys tone, energy, and nuance that text async cannot.</div>
+    </div>
+    <div class="platform-row">
+      <div>
+        <div class="plat-name">Notion / Confluence</div>
+        <div class="badge badge-green" style="margin-top:4px;">Knowledge base</div>
+      </div>
+      <div class="plat-desc">Best as a persistent knowledge repository alongside a chat platform. Session recaps, shared resources, Q&amp;A archives, and cohort wikis live here. Not a conversation platform, but reduces "where was that shared?" friction between sessions significantly.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ──────────────────────────────────────────── -->
+<!-- SECTION 4: Future & AI -->
+<!-- ──────────────────────────────────────────── -->
+<section id="future">
+  <div class="section-label">Section 04</div>
+  <h2>How cohorts should evolve — and how AI changes the equation</h2>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="badge badge-teal">General evolution</div>
+      <h3 style="margin-bottom:12px;">How cohorts should change</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="future-item"><strong>Flexible pacing within structure</strong><p>Core deadlines for live touchpoints; flexible windows for async work to accommodate global time zones</p></div>
+        <div class="future-item"><strong>Smaller, deeper cohorts</strong><p>Move from 50–200 learners toward 15–25 tight peer groups that can genuinely know each other</p></div>
+        <div class="future-item"><strong>Outcomes over certificates</strong><p>Measure behavioral change, skill application on the job, and business impact — not just completions</p></div>
+        <div class="future-item"><strong>Cross-org peer cohorts</strong><p>Mix employees from different companies in the same cohort to enrich perspective and network value</p></div>
+        <div class="future-item"><strong>Continuous cohorts</strong><p>Replace one-time cohorts with rolling alumni communities that keep learning alive post-program</p></div>
+        <div class="future-item"><strong>Practice-first design</strong><p>Shift from content consumption toward applied projects, simulations, and real work challenges as the primary vehicle</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="badge badge-blue">AI transformation</div>
+      <h3 style="margin-bottom:12px;">How AI transforms cohort learning</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="future-item"><strong>AI-personalized paths within cohorts</strong><p>Every learner gets a custom track and pacing within the shared cohort timeline — no one is left behind or bored</p></div>
+        <div class="future-item"><strong>AI facilitators for async gaps</strong><p>Between live sessions, AI coaches answer questions, surface relevant resources, and prompt reflection</p></div>
+        <div class="future-item"><strong>Predictive dropout prevention</strong><p>AI flags disengaged learners before they drop — enabling timely nudges, peer pairings, or facilitator outreach</p></div>
+        <div class="future-item"><strong>AI-generated cohort content</strong><p>Facilitators use AI to generate exercises, case studies, and quizzes tailored to the cohort's industry context</p></div>
+        <div class="future-item"><strong>Agentic learning flows</strong><p>AI agents proactively assign next-best learning in the flow of work — not just in scheduled cohort sessions</p></div>
+        <div class="future-item"><strong>Real-time skill verification</strong><p>AI assesses application and behavior change continuously, not just via end-of-course quizzes</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ──────────────────────────────────────────── -->
+<!-- SECTION 5: Udemy + Coursera -->
+<!-- ──────────────────────────────────────────── -->
+<section id="udemy-coursera">
+  <div class="section-label">Section 05</div>
+  <h2>Udemy &amp; Coursera — cohort offerings &amp; the merger</h2>
+
+  <div class="two-col" style="margin-bottom:1.5rem;">
+    <div class="card">
+      <div class="badge badge-amber">Udemy Business Leadership Academy</div>
+      <h3 style="margin: 8px 0 6px;">Strengths</h3>
+      <ul class="dot pro">
+        <li>50+ cohort programs specifically for leaders at all levels</li>
+        <li>Blended format: async micro-learning + live expert sessions + breakout groups + discussion forums</li>
+        <li>AI/ML predicts behavioral change and surfaces actionable insights</li>
+        <li>Pairs with 30,000+ course catalog for just-in-time self-directed follow-up</li>
+        <li>Strong practitioner-led content from real-world experts</li>
+        <li>Enterprise integration with skills analytics and org-wide reporting</li>
+        <li>AI Growth Plan features focused cohort delivery for tech upskilling (min 21 seats)</li>
+      </ul>
+      <h3 style="margin: 12px 0 6px;">Weaknesses</h3>
+      <ul class="dot con">
+        <li>Cohort content skews toward leadership and management — less breadth in technical or credential-backed programs</li>
+        <li>No university-backed credentials — limiting for learners seeking degree credit or institution recognition</li>
+        <li>Cohort cadence and scheduling can be inflexible for global workforces</li>
+        <li>Brand perception as a "self-paced" platform undercuts cohort offering's premium positioning</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="badge badge-blue">Coursera for Business (cohort programs)</div>
+      <h3 style="margin: 8px 0 6px;">Strengths</h3>
+      <ul class="dot pro">
+        <li>University and industry partnerships (Stanford, Yale, Google, IBM, Microsoft) lend high credential value</li>
+        <li>Professional Certificates tied to credit pathways — strong career ROI signal</li>
+        <li>AI-driven cohort completion boosts (up to 15% in pilot programs via Coursera Coach)</li>
+        <li>Structured learning paths with skills-based assessments and verified mastery</li>
+        <li>Massive scale: 4,700+ enterprise customers, 315,000+ courses to pair with cohort tracks</li>
+        <li>Strong government and university institutional partnerships for workforce programs</li>
+      </ul>
+      <h3 style="margin: 12px 0 6px;">Weaknesses</h3>
+      <ul class="dot con">
+        <li>Can feel impersonal vs. boutique cohort platforms — lower live facilitation intimacy</li>
+        <li>Completion rates and consumer engagement remain persistent challenges</li>
+        <li>Content freshness varies — some university courses lag industry relevance</li>
+        <li>Structurally fragile enterprise retention — high churn risk</li>
+        <li>Less practitioner-led depth than Udemy for technical or applied skills</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Merger block -->
+  <div class="merger-highlight">
+    <div class="badge badge-blue">Merger completed May 11, 2026 — $2.5B all-stock deal (NYSE: COUR)</div>
+    <h3>Combined scale &amp; strategic direction</h3>
+
+    <div class="stat-grid" style="margin-bottom:1.25rem;">
+      <div class="stat-card"><div class="num">290M</div><div class="lbl">Combined learners</div></div>
+      <div class="stat-card"><div class="num">18K</div><div class="lbl">Enterprise customers</div></div>
+      <div class="stat-card"><div class="num">315K+</div><div class="lbl">Courses combined</div></div>
+      <div class="stat-card"><div class="num">$115M</div><div class="lbl">Targeted cost synergies (24 mo.)</div></div>
+    </div>
+
+    <p style="font-size:13.5px;color:var(--ink-muted);line-height:1.6;margin-bottom:1.25rem;">
+      Both platforms currently operate separately — no changes to learner experience, pricing, cohort programs, or instructor agreements on either Coursera.org or Udemy.com. The strategic direction is to move beyond a content catalog toward "adaptive, intelligent, and agentic skills delivery" — connecting skill development directly to real-world career and workforce outcomes.
+    </p>
+
+    <h3 style="margin-bottom:10px;">How cohort offerings could and should merge</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="future-item"><strong>Combine credential + practitioner strengths</strong><p>A unified cohort could pair Coursera's university-backed credentials with Udemy's practitioner-led content — giving learners both brand-name recognition and applied real-world expertise</p></div>
+      <div class="future-item"><strong>Unified enterprise cohort dashboard</strong><p>Single admin view across both catalogs, with skills gap analysis, cohort enrollment, and outcome tracking — eliminating the need to manage two vendor relationships</p></div>
+      <div class="future-item"><strong>Tiered cohort offerings</strong><p>Use Udemy Leadership Academy-style live+async cohorts for team-level upskilling, and Coursera's structured credential paths for career-transition or certification cohorts — distinct tracks under one roof</p></div>
+      <div class="future-item"><strong>AI personalization at unprecedented scale</strong><p>Combined learner data from 290M users could power the most accurate cohort skill-gap prediction and personalization in the market — a genuine competitive moat vs. LinkedIn Learning, Degreed, or edX</p></div>
+      <div class="future-item"><strong>Cross-platform cohort communities</strong><p>Unified async communication layer connecting learners across both platforms — enabling Coursera certificate cohorts to tap into Udemy's community infrastructure and vice versa</p></div>
+      <div class="future-item" style="border-left:3px solid #e55; padding-left: 12px; background: #fff5f5;">
+        <strong>Key integration risk</strong>
+        <p>Platform cultures differ significantly. Coursera is institutional and structured; Udemy is marketplace and practitioner-driven. A forced merger of cohort UX could dilute both strengths — careful sequencing and maintained brand distinction will be critical during integration</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="background:var(--surface-2);border-top:1px solid var(--border);padding:2rem;text-align:center;">
+  <p style="font-size:12px;color:var(--ink-faint);">Cohort Learning Guide · Compiled June 2026 · Data sourced from Coursera, Udemy, Inside Higher Ed, EdTech Innovation Hub, and platform research</p>
+</footer>
+
+<script>
+function switchTab(group, tab) {
+  document.querySelectorAll('[id^="'+group+'-"]').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(group+'-'+tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
